@@ -84,6 +84,20 @@
     letter-spacing: 0.3px;
   }
   .badge-amber   { background: var(--amber); color: var(--ink); }
+  .watch-run {
+    display: inline-block;
+    margin-top: 28px;
+    padding: 14px 26px;
+    border-radius: 12px;
+    background: var(--teal);
+    color: #fff;
+    text-decoration: none;
+    font-family: 'Helvetica Neue', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+  }
+  .watch-run:hover { background: #22b8a1; }
+  .watch-run small { display: block; font-weight: 400; font-size: 0.85rem; opacity: 0.85; margin-top: 4px; }
   .badge-outline {
     border: 1.5px solid rgba(255,255,255,0.2);
     color: #e0e8f0;
@@ -212,15 +226,6 @@
     .screen-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
     .screens h4 { font-size: 1.3rem; }
   }
-    padding: 32px;
-    border-top: 1px solid rgba(255,255,255,0.06);
-    display: flex;
-    gap: 24px;
-    flex-wrap: wrap;
-    align-items: center;
-    max-width: 700px;
-    margin: 0 auto;
-  }
   footer {
   padding: 32px;
   border-top: 1px solid rgba(255,255,255,0.06);
@@ -237,7 +242,7 @@ footer .footer-links { margin-bottom: 24px; }
 footer a {
   color: #8a9aaa;
   text-decoration: none;
-  font-size: 0.75rem;
+  font-size: 1rem;
   font-family: 'Helvetica Neue', sans-serif;
 }
 footer a:hover { color: var(--amber); }
@@ -253,6 +258,7 @@ footer a:hover { color: var(--amber); }
   <h2>An effective solution to a <em>decades-old</em> problem</h2>
   <p>When a school bus driver calls in sick, the route needs to be covered by a substitute. BusRoute is a tool with which the regular driver can record the route over a few runs. After the runs, some editing and route info addition results in a complete set that is available to hand to whoever drives that day.</p>
   <p>No more unsafe use of paper maps and route copies. </p>
+  <a class="watch-run" href="https://youtu.be/HdV73vrh95o">▶ Watch a complete morning run<small>Substitute guidance on a real route (YouTube)</small></a>
   <div class="badges">
     <span class="badge badge-amber">Android (testing)</span>
     <span class="badge badge-amber">iOS (TestFlight)</span>
@@ -375,7 +381,6 @@ footer a:hover { color: var(--amber); }
     <a href="terms.html">Terms of service</a>
     <a href="about.html">About</a>
     <a href="mailto:klaas@busroute.app">Contact</a>
-    <a href="https://youtu.be/HdV73vrh95o">YouTube AM run footage</a>
     <a href="Bus_Braking-Child_Safety.html">Why to not stand in a school bus aisle</a>
       </div>
 </footer>
