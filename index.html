@@ -122,7 +122,7 @@
     margin-bottom: 32px;
     align-items: flex-start;
   }
-  .feature-icon { font-size: 1.4rem; flex-shrink: 0; margin-top: 2px; }
+  .feature-icon { font-size: 1.4rem; flex-shrink: 0; margin-top: 2px; line-height: 0; }
   .feature h4 {
     font-size: 1rem;
     color: #fff;
@@ -275,35 +275,35 @@ footer a:hover { color: var(--amber); }
 <section class="features">
   <h3>How it works</h3>
   <div class="feature">
-    <div class="feature-icon">📍</div>
+    <div class="feature-icon"><!-- app icon: Learn run --><svg viewBox="0 0 24 24" width="34" height="34" fill="#FFCC00" aria-hidden="true"><path d="M4 16c0 .88.39 1.67 1 2.22V20c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h8v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1.78c.61-.55 1-1.34 1-2.22V6c0-3.5-3.58-4-8-4s-8 .5-8 4v10zm3.5 1c-.83 0-1.5-.67-1.5-1.5S6.67 14 7.5 14s1.5.67 1.5 1.5S8.33 17 7.5 17zm9 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm1.5-6H6V6h12v5z"/></svg></div>
     <div>
       <h4>Regular driver records the route</h4>
       <p>GPS stop detection runs automatically. No internet, interaction or phone viewing required while recording routes. After a few runs, the app averages stop positions and arrival times into a reliable profile. The regular driver trims runs, adds student numbers, school stops, guided dropoffs, road-crossing warnings, a monitor/aide requirement and route segment info. </p>
     </div>
   </div>
   <div class="feature">
-    <div class="feature-icon">📱</div>
+    <div class="feature-icon"><!-- app icon: File export --><svg viewBox="0 0 24 24" width="34" height="34" fill="#FFCC00" aria-hidden="true"><path d="M5 20h14v-2H5v2zm0-10h4v6h6v-6h4l-7-7-7 7z"/></svg></div>
     <div>
       <h4>Profile shared via file</h4>
       <p>The driver generates an export file and sends it to the branch office or directly to the substitute.</p>
     </div>
   </div>
   <div class="feature">
-    <div class="feature-icon">🎙️</div>
+    <div class="feature-icon"><!-- app icon: Substitute --><svg viewBox="0 0 24 24" width="34" height="34" fill="#FFCC00" aria-hidden="true"><path d="m18 6.83 1.59 1.59L21 7l-4-4-4 4 1.41 1.41L16 6.83V13H8c-1.1 0-2 .9-2 2v6h2v-6h8c1.1 0 2-.9 2-2V6.83z"/></svg></div>
     <div>
       <h4>Substitute drives by voice assistance</h4>
       <p>The app announces each stop approaching, expected student count, special notes, and turn-by-turn directions by voice. Distance to the next turn and street names are also shown on screen. The driver can stay focused on the road.</p>
     </div>
   </div>
   <div class="feature">
-    <div class="feature-icon">🔒</div>
+    <div class="feature-icon"><!-- same Material icon set as the app --><svg viewBox="0 0 24 24" width="34" height="34" fill="#FFCC00" aria-hidden="true"><path d="M22.99 9C19.15 5.16 13.8 3.76 8.84 4.78l2.52 2.52c3.47-.17 6.99 1.05 9.63 3.7l2-2zm-4 4a9.793 9.793 0 0 0-4.49-2.56l3.53 3.53.96-.97zM2 3.05 5.07 6.1C3.6 6.82 2.22 7.78 1 9l1.99 2c1.24-1.24 2.67-2.16 4.2-2.77l2.24 2.24A9.684 9.684 0 0 0 5 13v.01L6.99 15a7.042 7.042 0 0 1 4.92-2.06L18.98 20l1.27-1.26L3.29 1.79 2 3.05zM9 17l3 3 3-3a4.237 4.237 0 0 0-6 0z"/></svg></div>
     <div>
       <h4>No internet required during the run</h4>
       <p>No internet and no account needed while driving: guidance runs entirely on the phone. No student names or personal details are collected; student counts travel only in the route file you share. Route data needs a refresh after 105 days.</p>
     </div>
   </div>
   <div class="feature">
-    <div class="feature-icon">⚖️</div>
+    <div class="feature-icon"><!-- same Material icon set as the app --><svg viewBox="0 0 24 24" width="34" height="34" fill="#FFCC00" aria-hidden="true"><path d="M12 1 3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg></div>
     <div>
       <h4>Safety and legal compliance</h4>
       <p>Requiring a substitute driver to navigate an unknown route with papers and maps in hand creates legal risk for the employer. BusRoute addresses this directly: the driver is guided, not distracted. CIPO Registered, Reg. No. 1245935.</p>
@@ -364,7 +364,7 @@ footer a:hover { color: var(--amber); }
 </section>
 
 <footer>
-  <p>© 2026 BusRoute. v1.0.46. Licensed on a per-driver annual basis. 2026 CA$ prices, rate locked for three years for existing customers.</p>
+  <p>© 2026 BusRoute. v1.0.49. Licensed on a per-driver annual basis. 2026 CA$ prices. Customers who join during the pilot year keep this rate for the next three licence years.</p>
   <div class="footer-links" style="display:flex;gap:24px;flex-wrap:wrap;justify-content:center">
     <a href="privacy.html">Privacy policy</a>
     <a href="terms.html">Terms of service</a>
