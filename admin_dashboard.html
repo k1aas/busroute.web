@@ -255,6 +255,7 @@
     <div class="tab" onclick="showTab('trial', this)">🍎 Trial Keys</div>
     <div class="tab" onclick="showTab('activations', this)">Activations</div>
     <div class="tab" onclick="showTab('routefiles', this)">📂 Route Files</div>
+    <div class="tab" onclick="showTab('server', this)">Server</div>
   </nav>
 
   <div class="content">
@@ -448,6 +449,22 @@
       </div>
     </div>
 
+    <!-- SERVER (2026-12-17) -->
+    <div id="tab-server" class="tab-panel">
+      <div class="card">
+        <div class="card-title" style="display:flex;justify-content:space-between"><span>Server</span><span id="srv-updated"></span></div>
+        <p class="hint">Blocked bots: <strong id="srv-banned">—</strong> (each blocked for 7 days) <button class="btn-ghost" onclick="toggleBannedList()" id="srv-banned-btn">Show list</button></p>
+        <div id="srv-banned-list" class="mono" style="display:none;margin-bottom:14px;line-height:1.8;word-break:break-all"></div>
+        <p class="hint">Direction requests, last 14 days: <strong id="srv-total">—</strong> from <strong id="srv-unique">—</strong> addresses</p>
+        <div class="table-wrap">
+        <table id="srv-table">
+          <thead><tr><th>IP address</th><th>Requests</th><th>Last seen</th><th>Client</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        </div>
+      </div>
+    </div>
+
     <!-- ROUTE FILES -->
     <div id="tab-routefiles" class="tab-panel">
 
@@ -619,6 +636,45 @@ async function loadAll() {
   renderMap();
   renderTrialKeys();
   document.getElementById("last-loaded").textContent = "Updated " + new Date().toLocaleTimeString();
+  loadServerStats();
+}
+
+// ── Server stats (2026-12-17) ─────────────────────────────────────
+// Summary written every 15 minutes on the server (busroute-serverstats.py).
+function srvEsc(v) {
+  return String(v == null ? "" : v).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function srvTime(iso) {
+  const d = new Date(iso);
+  return isNaN(d) ? "" : d.toLocaleString([], { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" });
+}
+function toggleBannedList() {
+  const el = document.getElementById("srv-banned-list");
+  const show = el.style.display === "none";
+  el.style.display = show ? "block" : "none";
+  document.getElementById("srv-banned-btn").textContent = show ? "Hide list" : "Show list";
+}
+async function loadServerStats() {
+  const tbody = document.querySelector("#srv-table tbody");
+  try {
+    const r = await apiFetch("/api/admin/serverstats");
+    if (!r.ok) {
+      tbody.innerHTML = '<tr><td colspan="4" style="color:var(--mid)">No server stats yet.</td></tr>';
+      return;
+    }
+    const st = await r.json();
+    document.getElementById("srv-updated").textContent = "updated " + srvTime(st.updated);
+    document.getElementById("srv-banned").textContent = st.banned_now == null ? "?" : st.banned_now;
+    document.getElementById("srv-banned-list").textContent = (st.banned_list || []).join("  ");
+    document.getElementById("srv-total").textContent = st.map_requests_total;
+    document.getElementById("srv-unique").textContent = st.unique_ips;
+    tbody.innerHTML = (st.map_top_ips || []).map(x =>
+      `<tr><td class="mono">${srvEsc(x.ip)}</td><td>${srvEsc(x.requests)}</td><td>${srvEsc(srvTime(x.last_seen))}</td>` +
+      `<td>${/uptimerobot/i.test(x.user_agent) ? "UptimeRobot (your monitor)" : srvEsc(x.user_agent)}</td></tr>`
+    ).join("") || '<tr><td colspan="4" style="color:var(--mid)">No direction requests logged yet.</td></tr>';
+  } catch (e) {
+    tbody.innerHTML = '<tr><td colspan="4" style="color:var(--mid)">Cannot load server stats.</td></tr>';
+  }
 }
 
 // Reloads everything from the server, without signing in again.
