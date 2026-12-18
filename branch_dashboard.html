@@ -22,8 +22,9 @@
     --green-dk:#1a7a4a;
     --amber:   #f0a500;
     --red:     #e74c3c;
-    --text:    #e8eaf0;
-    --mid:     #8a93a8;
+    --text:    #ffcc00;
+    --mid:     #ffffff;
+    --btn-text:#ffcc00;
     --mono:    'JetBrains Mono', 'Fira Code', monospace;
   }
   @media (prefers-color-scheme: light) {
@@ -34,6 +35,7 @@
       --border:  #dde1ea;
       --text:    #1a1a2e;
       --mid:     #555555;
+      --btn-text:#ffffff;
     }
     .top-bar { background: #1a3a5c !important; }
     .top-bar .company, .top-bar .mid { color: #fff !important; }
@@ -62,7 +64,7 @@
   .stats-row { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 20px; }
   .stat-card { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 16px 20px; min-width: 130px; }
   .stat-card .num { font-size: 28px; font-weight: 700; color: var(--green); line-height: 1; }
-  .stat-card .num.warn { color: var(--amber); }
+  .stat-card .num.warn { background: var(--amber); color: #111; border-radius: 4px; padding: 1px 6px; display: inline-block; }
   .stat-card .num.bad  { color: var(--red); }
   .stat-card .num.dim  { color: var(--mid); }
   .stat-card .lbl { font-size: 11px; color: var(--mid); margin-top: 4px; }
@@ -85,9 +87,10 @@
 
   .badge { display: inline-block; border-radius: 4px; padding: 2px 8px; font-size: 11px; font-weight: 600; white-space: nowrap; }
   .badge-ok   { background: rgba(46,204,113,.15); color: var(--green); }
-  .badge-warn { background: rgba(240,165,0,.15); color: var(--amber); }
+  .badge-warn { background: var(--amber); color: #111; }
+  .warn-tag { background: var(--amber); color: #111; border-radius: 4px; padding: 1px 6px; }
   .badge-err  { background: rgba(231,76,60,.15); color: var(--red); }
-  .badge-blk  { background: rgba(150,150,150,.15); color: #888; }
+  .badge-blk  { background: rgba(150,150,150,.15); color: var(--mid); }
 
   .map-box { height: 360px; border-radius: 8px; border: 1px solid var(--border); margin-top: 14px; }
   .map-box .leaflet-tile { filter: brightness(.7) saturate(.8); }
@@ -117,7 +120,7 @@
   .btn { cursor: pointer; border: none; border-radius: 6px; font-size: 14px; font-weight: 600; padding: 10px 18px; transition: opacity .15s; }
   .btn:hover { opacity: .85; }
   .btn-green { background: var(--green); color: #000; width: 100%; margin-top: 18px; padding: 12px; }
-  .btn-sm { background: var(--green-dk); color: #fff; padding: 6px 12px; font-size: 12px; border-radius: 6px; border: none; cursor: pointer; font-weight: 600; transition: opacity .15s; }
+  .btn-sm { background: var(--green-dk); color: var(--btn-text); padding: 6px 12px; font-size: 12px; border-radius: 6px; border: none; cursor: pointer; font-weight: 600; transition: opacity .15s; }
   .btn-sm:hover { opacity: .85; }
   .btn-red-sm { background: var(--red); color: #fff; padding: 6px 12px; font-size: 12px; border-radius: 6px; border: none; cursor: pointer; font-weight: 600; transition: opacity .15s; }
   .btn-amber-sm { background: var(--amber); color: #000; padding: 6px 12px; font-size: 12px; border-radius: 6px; border: none; cursor: pointer; font-weight: 600; }
@@ -198,9 +201,9 @@
   .stop-chevron { font-size: 9px; color: var(--mid); margin-left: auto; transition: transform .2s; display: inline-block; }
   .stop-item.expanded .stop-chevron { transform: rotate(90deg); }
   .stop-meta { font-size: 11px; color: var(--mid); margin-top: 2px; }
-  .stop-warn { font-size: 10px; color: var(--amber); margin-top: 2px; }
+  .stop-warn { font-size: 10px; background: var(--amber); color: #111; border-radius: 4px; padding: 1px 6px; margin-top: 2px; display: inline-block; }
   .stop-note { font-size: 11px; color: var(--text); margin-top: 3px; font-style: italic; opacity: .85; }
-  .stop-note-guided { font-size: 11px; color: var(--amber); margin-top: 3px; }
+  .stop-note-guided { font-size: 11px; background: var(--amber); color: #111; border-radius: 4px; padding: 1px 6px; margin-top: 3px; display: inline-block; }
   .stop-detail { display: none; padding: 10px 0 4px; border-top: 1px solid var(--border); margin-top: 8px; }
   .stop-item.expanded .stop-detail { display: block; }
   .det-section { margin-bottom: 10px; }
@@ -208,7 +211,7 @@
   .det-label { font-size: 10px; font-weight: 700; color: var(--mid); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 3px; }
   .det-row { font-size: 12px; color: var(--text); line-height: 1.6; }
   .det-note { font-size: 12px; color: var(--text); line-height: 1.5; font-style: italic; margin-bottom: 2px; }
-  .det-guided { font-size: 12px; color: var(--amber); line-height: 1.5; }
+  .det-guided { font-size: 12px; background: var(--amber); color: #111; border-radius: 4px; padding: 1px 6px; line-height: 1.5; display: inline-block; }
   .det-turn { font-size: 12px; color: var(--text); padding: 1px 0; line-height: 1.5; }
   .det-turn::before { content: "→ "; color: var(--green); font-weight: 800; }
   .det-muted { font-size: 11px; color: var(--mid); line-height: 1.5; }
@@ -572,7 +575,7 @@ function stateBadge(st) {
     over:    '<span class="badge badge-err">Over limit</span>',
     full:    '<span class="badge badge-warn">Full</span>',
     inuse:   '<span class="badge badge-ok">In use</span>',
-    handed:  '<span class="badge badge-warn">Handed out</span>',
+    handed:  '<span class="badge badge-blk">Handed out</span>',
     free:    '<span class="badge badge-blk">Free</span>',
   }[st];
 }
@@ -601,7 +604,7 @@ function renderStats() {
   if (MODE === "branch") {
     html += card(ks.length, "Keys");
     html += card(n("inuse") + n("full") + n("over"), "In use");
-    html += card(n("handed"), "Handed out, not yet used", n("handed") ? "warn" : "dim");
+    html += card(n("handed"), "Handed out, not yet used", "dim");
     html += card(n("free"), "Free", "dim");
     if (n("off")) html += card(n("off"), "Switched off", "dim");
     if (n("expired")) html += card(n("expired"), "Expired", "bad");
@@ -941,10 +944,10 @@ function rfOpenViewer(rf) {
     warn.style.cssText = "display:block;padding:10px 20px;font-size:13px;border-bottom:1px solid var(--red);background:rgba(231,76,60,.1);color:var(--red)";
     warn.textContent = "⚠️  RAW BACKUP — This file has not been processed into a computed route.";
   } else if (rf.type === "trim") {
-    warn.style.cssText = "display:block;padding:10px 20px;font-size:13px;border-bottom:1px solid var(--amber);background:rgba(240,165,0,.1);color:var(--amber)";
+    warn.style.cssText = "display:block;padding:10px 20px;font-size:13px;border-bottom:1px solid var(--amber);background:var(--amber);color:#111";
     warn.textContent = "⚠️  TRIMMED BACKUP — Intermediate GPS runs, not a finished computed route.";
   } else if (rf.type === "computed" && rf.expired) {
-    warn.style.cssText = "display:block;padding:10px 20px;font-size:13px;border-bottom:1px solid var(--amber);background:rgba(240,165,0,.1);color:var(--amber)";
+    warn.style.cssText = "display:block;padding:10px 20px;font-size:13px;border-bottom:1px solid var(--amber);background:var(--amber);color:#111";
     warn.textContent = "⚠️  EXPIRED — The valid_until date on this route has passed.";
   } else {
     warn.style.display = "none";
@@ -970,7 +973,7 @@ function rfRenderMeta(rf) {
     el.innerHTML = `
       <div class="meta-row"><div class="meta-label">File type</div><div class="meta-value">${rf.type === "raw" ? "Raw backup" : rf.type === "trim" ? "Trim backup" : "Unknown"}</div></div>
       <div class="meta-row"><div class="meta-label">Total runs</div><div class="meta-value">${runsArr.length}</div></div>
-      <div class="meta-row" style="margin-top:16px"><div class="meta-label" style="color:var(--amber)">Note</div><div class="meta-value" style="font-size:12px;color:var(--mid)">Submit via the BusRoute app to generate a computed route.</div></div>
+      <div class="meta-row" style="margin-top:16px"><div class="meta-label"><span class="warn-tag">Note</span></div><div class="meta-value" style="font-size:12px;color:var(--mid)">Submit via the BusRoute app to generate a computed route.</div></div>
     `;
     return;
   }
@@ -1087,8 +1090,8 @@ function rfRenderMap(rf) {
     const popup = [
       `<b>Stop ${i + 1}</b>`, s.time ? `<br>Time: <b>${esc(s.time)}</b>` : "",
       s.avg_students !== undefined ? `<br>Students: ${s.avg_students % 1 === 0 ? s.avg_students : (+s.avg_students).toFixed(1)}` : "",
-      isProvisional ? `<br><span style="color:#f0a500">⚠ provisional</span>` : "",
-      isHandoff ? `<br><span style="color:#f0a500">🔶 safe handoff</span>` : "",
+      isProvisional ? `<br><span class="warn-tag">⚠ provisional</span>` : "",
+      isHandoff ? `<br><span class="warn-tag">🔶 safe handoff</span>` : "",
       s.segment_note ? `<br><em>${esc(s.segment_note)}</em>` : ""
     ].join("");
 
