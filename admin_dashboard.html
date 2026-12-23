@@ -740,8 +740,18 @@ function renderCompanies() {
       <td>${esc(c.name)}</td>
       <td><span class="mono">${esc(c.prefix)}</span></td>
       <td><span class="mono" style="font-size:11px;color:var(--mid);word-break:break-all">${esc(hqLink(c))}</span>
-          <button class="btn-sm" style="margin-left:8px" onclick="copyUrl(hqLink(companiesData[${i}]))">Copy</button></td>
+          <button class="btn-sm" style="margin-left:8px" onclick="copyUrl(hqLink(companiesData[${i}]))">Copy</button>
+          <button class="btn-sm" style="margin-left:4px" onclick="newHqLink(${c.id})">New link</button></td>
     </tr>`).join("");
+}
+
+async function newHqLink(id) {
+  const c = companiesData.find(x => x.id === id); if (!c) return;
+  if (!confirm(`Make a new head office link for ${c.name}? The current link stops working at once; send the new one to head office.`)) return;
+  const { ok, data } = await apiPost(`/api/admin/companies/${id}/new-token`);
+  if (!ok) { alert("Error: " + (data.error || "unknown")); return; }
+  showMsg("co-msg", `New head office link for ${c.name}: ${hqLink(data)}`, true);
+  await loadAll();
 }
 
 async function createCompany() {
